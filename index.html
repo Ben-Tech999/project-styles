@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin M. | Portfolio</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">BM<span>.</span></a>
+
+  <button id="menu-toggle" aria-label="Toggle navigation">☰</button>
+
+  <nav id="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#javascript">JavaScript</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div>
+    <p class="eyebrow">WEB DESIGN / STUDENT PORTFOLIO</p>
+    <h1>Building ideas<br>for the <span>web.</span></h1>
+    <p class="hero-text">
+      Hi, I'm Benjamin — a web design student learning
+      to turn creative ideas into useful websites.
+    </p>
+    <a class="button" href="#projects">Explore My Work ↘</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-square"></div>
+    <div class="art-circle"></div>
+    <p>DESIGN<br>THINK<br>BUILD.</p>
+  </div>
+</section>
+
+<section id="about">
+  <p class="eyebrow">01 / ABOUT ME</p>
+  <h2>Curious by<br><span>design.</span></h2>
+
+  <div class="about-content">
+    <div class="avatar">BM</div>
+
+    <div>
+      <p>
+        I'm a high school student interested in how
+        design and technology work together. I enjoy
+        experimenting with layouts, learning how code
+        works, and making interactive websites.
+      </p>
+
+      <h3>My Skills</h3>
+      <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>GitHub</span>
+        <span>Web Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="eyebrow">02 / MY WORK</p>
+  <h2>Things I've<br><span>made.</span></h2>
+
+  <div class="project-grid">
+
+    <article class="project-card">
+      <div class="project-thumb blue">01</div>
+      <h3>Dungeon Inventory</h3>
+      <p>
+        An inventory project using JavaScript arrays.
+        I learned how to add items and update information.
+      </p>
+      <a href="#javascript">View Project ↗</a>
+    </article>
+
+    <article class="project-card">
+      <div class="project-thumb orange">02</div>
+      <h3>Tax Calculator</h3>
+      <p>
+        A calculator that uses JavaScript functions
+        to calculate the total price with tax.
+      </p>
+      <a href="#tax-demo">View Project ↗</a>
+    </article>
+
+    <article class="project-card">
+      <div class="project-thumb cream">03</div>
+      <h3>Personal Website</h3>
+      <p>
+        A website using HTML and CSS.
+        I practiced layouts and navigation.
+      </p>
+      <a href="#about">View Project ↗</a>
+    </article>
+
+    <article class="project-card">
+      <div class="project-thumb red">04</div>
+      <h3>Graphic Design</h3>
+      <p>
+        A graphic design project using colors,
+        typography, and shapes.
+      </p>
+      <a href="#projects">View Project ↗</a>
+    </article>
+
+    <article class="project-card">
+      <div class="project-thumb green">05</div>
+      <h3>Project Notes</h3>
+      <p>
+        An organized information page using
+        headings, paragraphs, and lists.
+      </p>
+      <a href="#projects">View Project ↗</a>
+    </article>
+
+    <article class="project-card">
+      <div class="project-thumb lilac">06</div>
+      <h3>Mobile Layout</h3>
+      <p>
+        A responsive design experiment that
+        changes its layout on smaller screens.
+      </p>
+      <a href="#projects">View Project ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="javascript">
+  <p class="eyebrow">03 / JAVASCRIPT SHOWCASE</p>
+  <h2>JavaScript<br><span>Lab.</span></h2>
+
+  <div class="demo-grid">
+
+    <div class="demo-card">
+      <h3>Dungeon Inventory</h3>
+      <p>Add items to your inventory using JavaScript arrays.</p>
+
+      <input id="item-input" placeholder="Enter an item">
+
+      <button id="add-item" class="button">
+        Add Item
+      </button>
+
+      <ul id="inventory-list"></ul>
+
+      <p id="inventory-count"></p>
+    </div>
+
+    <div class="demo-card dark" id="tax-demo">
+      <h3>Tax Calculator</h3>
+      <p>Calculate the total price with tax.</p>
+
+      <label for="price-input">Price ($)</label>
+      <input id="price-input" type="number" value="50">
+
+      <label for="tax-input">Tax Rate (%)</label>
+      <input id="tax-input" type="number" value="10">
+
+      <button id="calculate-tax" class="button">
+        Calculate
+      </button>
+
+      <h2 id="tax-result">$55.00</h2>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <p class="eyebrow">04 / CONTACT</p>
+  <h2>Let's make<br>something <span>good.</span></h2>
+
+  <p>
+    Thanks for checking out my portfolio!
+    Contact me or check out my GitHub.
+  </p>
+
+  <a class="button"
+     href="mailto:YOUR-SCHOOL-EMAIL@example.com">
+     Email Me ↗
+  </a>
+
+  <a href="https://github.com/YOUR-GITHUB-USERNAME">
+    GitHub Profile ↗
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <p>BENJAMIN M. / WEB DESIGN</p>
+  <p>© 2026 — BUILT WITH HTML, CSS & JS</p>
+  <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+</body>
+</html>
