@@ -2,211 +2,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benjamin M. | Portfolio</title>
-  <link rel="icon" href="images/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benjamin | Creative Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f5ff;
+    color: #20203a;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 20px #29205c12;
+}
+
+.logo {
+    font-family: 'Space Grotesk';
+    font-size: 25px;
+    font-weight: 800;
+    color: #6545e8;
+}
+
+nav a {
+    text-decoration: none;
+    color: #292640;
+    margin-left: 25px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: #ff5c8a;
+}
+
+.hero {
+    min-height: 580px;
+    padding: 110px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #6545e8, #9c54ef, #ff70a6);
+    color: white;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.tag {
+    background: #ffffff30;
+    border: 1px solid #ffffff60;
+    padding: 10px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #ffe66d;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 28px;
+    background: #ffe66d;
+    color: #29203e;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+    background: white;
+}
+
+.art-box {
+    width: 270px;
+    height: 270px;
+    min-width: 220px;
+    background: #ffe66d;
+    border-radius: 45% 55% 60% 40%;
+    display: grid;
+    place-items: center;
+    transform: rotate(-10deg);
+    box-shadow: 20px 25px 0 #4324a455;
+}
+
+.art-box span {
+    font-size: 110px;
+    transform: rotate(10deg);
+}
+
+section {
+    padding: 85px 10%;
+}
+
+.section-title {
+    font-family: 'Space Grotesk';
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #77738c;
+    margin-bottom: 35px;
+    font-size: 17px;
+}
+
+.about {
+    background: white;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-content p {
+    color: #66627c;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.about-art {
+    min-height: 230px;
+    background: linear-gradient(135deg, #ffe66d, #ff8fab);
+    border-radius: 25px;
+    display: grid;
+    place-items: center;
+    font-size: 90px;
+}
+
+.projects {
+    background: #f7f5ff;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #29205c10;
+    transition: .25s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #6545e830;
+}
+
+.project-art {
+    height: 180px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+}
+
+.purple { background: #d9caff; }
+.yellow { background: #ffe99a; }
+.pink { background: #ffc4d6; }
+.blue { background: #b8dfff; }
+.green { background: #c4f1d0; }
+.orange { background: #ffd0a8; }
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    font-family: 'Space Grotesk';
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: #77738c;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.project-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.project-links a {
+    text-decoration: none;
+    color: #6545e8;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.javascript {
+    background: #20203a;
+    color: white;
+}
+
+.javascript .section-subtitle {
+    color: #c2bed8;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.demo-card {
+    background: #302e50;
+    padding: 30px;
+    border-radius: 22px;
+    border: 1px solid #ffffff20;
+}
+
+.demo-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.demo-card p {
+    color: #c2bed8;
+    margin-bottom: 20px;
+}
+
+.demo-number {
+    font-size: 55px;
+    font-family: 'Space Grotesk';
+    color: #ffe66d;
+    margin-bottom: 15px;
+}
+
+.demo-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff70a6;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-top: 5px;
+}
+
+.demo-card button:hover {
+    background: #6545e8;
+}
+
+.contact {
+    text-align: center;
+    background: linear-gradient(120deg, #ffe66d, #ff9dbb);
+}
+
+.contact p {
+    color: #51445e;
+    margin: 15px 0 25px;
+    font-size: 18px;
+}
+
+.contact a {
+    display: inline-block;
+    background: #20203a;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    margin: 7px;
+}
+
+footer {
+    background: #20203a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 800px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 14px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 75px 7%;
+    }
+
+    .art-box {
+        width: 200px;
+        height: 200px;
+    }
+
+    .about-content,
+    .project-grid,
+    .demo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-  <a class="logo" href="#home">BM<span>.</span></a>
+<nav>
+    <div class="logo">BENJAMIN.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#javascript">JavaScript</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
 
-  <button id="menu-toggle" aria-label="Toggle navigation">☰</button>
+<header class="hero">
+    <div class="hero-text">
+        <div class="tag">✦ MY CREATIVE PORTFOLIO</div>
+        <h1>Hey, I'm <span>Benjamin.</span></h1>
+        <p>
+            Welcome to my portfolio! I'm learning web design and
+            programming. Explore my projects, creativity, and
+            the things I've been building.
+        </p>
+        <a class="hero-button" href="#projects">Explore My Work →</a>
+    </div>
 
-  <nav id="nav-links">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#javascript">JavaScript</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <div class="art-box">
+        <span>🎨</span>
+    </div>
 </header>
 
-<main>
+<section class="about" id="about">
+    <h2 class="section-title">A little about me.</h2>
+    <p class="section-subtitle">Get to know the person behind the projects.</p>
 
-<section class="hero" id="home">
-  <div>
-    <p class="eyebrow">WEB DESIGN / STUDENT PORTFOLIO</p>
-    <h1>Building ideas<br>for the <span>web.</span></h1>
-    <p class="hero-text">
-      Hi, I'm Benjamin — a web design student learning
-      to turn creative ideas into useful websites.
-    </p>
-    <a class="button" href="#projects">Explore My Work ↘</a>
-  </div>
+    <div class="about-content">
+        <p>
+            I'm Benjamin, and I'm interested in technology, creativity,
+            and learning how websites work. I enjoy experimenting with
+            code, creating new designs, and improving my programming skills.
+            This portfolio showcases some of the work I've created.
+        </p>
 
-  <div class="hero-art">
-    <div class="art-square"></div>
-    <div class="art-circle"></div>
-    <p>DESIGN<br>THINK<br>BUILD.</p>
-  </div>
-</section>
-
-<section id="about">
-  <p class="eyebrow">01 / ABOUT ME</p>
-  <h2>Curious by<br><span>design.</span></h2>
-
-  <div class="about-content">
-    <div class="avatar">BM</div>
-
-    <div>
-      <p>
-        I'm a high school student interested in how
-        design and technology work together. I enjoy
-        experimenting with layouts, learning how code
-        works, and making interactive websites.
-      </p>
-
-      <h3>My Skills</h3>
-      <div class="skills">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>GitHub</span>
-        <span>Web Design</span>
-      </div>
+        <div class="about-art">💻 🚀 ✨</div>
     </div>
-  </div>
 </section>
 
-<section id="projects">
-  <p class="eyebrow">02 / MY WORK</p>
-  <h2>Things I've<br><span>made.</span></h2>
+<section class="projects" id="projects">
+    <h2 class="section-title">My Projects.</h2>
+    <p class="section-subtitle">A collection of things I've worked on.</p>
 
-  <div class="project-grid">
+    <div class="project-grid">
 
-    <article class="project-card">
-      <div class="project-thumb blue">01</div>
-      <h3>Dungeon Inventory</h3>
-      <p>
-        An inventory project using JavaScript arrays.
-        I learned how to add items and update information.
-      </p>
-      <a href="#javascript">View Project ↗</a>
-    </article>
+        <div class="project-card">
+            <div class="project-art purple">🎮</div>
+            <div class="project-info">
+                <h3>Project One</h3>
+                <p>Add a description of one of your coding projects here.</p>
+                <div class="project-links">
+                    <a href="https://github.com/ben-tech99">View Code ↗</a>
+                </div>
+            </div>
+        </div>
 
-    <article class="project-card">
-      <div class="project-thumb orange">02</div>
-      <h3>Tax Calculator</h3>
-      <p>
-        A calculator that uses JavaScript functions
-        to calculate the total price with tax.
-      </p>
-      <a href="#tax-demo">View Project ↗</a>
-    </article>
+        <div class="project-card">
+            <div class="project-art yellow">🌟</div>
+            <div class="project-info">
+                <h3>Project Two</h3>
+                <p>Explain what you created and what you learned from it.</p>
+                <div class="project-links">
+                    <a href="https://github.com/ben-tech99">View Code ↗</a>
+                </div>
+            </div>
+        </div>
 
-    <article class="project-card">
-      <div class="project-thumb cream">03</div>
-      <h3>Personal Website</h3>
-      <p>
-        A website using HTML and CSS.
-        I practiced layouts and navigation.
-      </p>
-      <a href="#about">View Project ↗</a>
-    </article>
+        <div class="project-card">
+            <div class="project-art pink">🎨</div>
+            <div class="project-info">
+                <h3>Project Three</h3>
+                <p>Showcase a website, design, or other creative project.</p>
+                <div class="project-links">
+                    <a href="https://github.com/ben-tech99">View Code ↗</a>
+                </div>
+            </div>
+        </div>
 
-    <article class="project-card">
-      <div class="project-thumb red">04</div>
-      <h3>Graphic Design</h3>
-      <p>
-        A graphic design project using colors,
-        typography, and shapes.
-      </p>
-      <a href="#projects">View Project ↗</a>
-    </article>
+        <div class="project-card">
+            <div class="project-art blue">🌐</div>
+            <div class="project-info">
+                <h3>Project Four</h3>
+                <p>Add information about another project you've completed.</p>
+                <div class="project-links">
+                    <a href="https://github.com/ben-tech99">View Code ↗</a>
+                </div>
+            </div>
+        </div>
 
-    <article class="project-card">
-      <div class="project-thumb green">05</div>
-      <h3>Project Notes</h3>
-      <p>
-        An organized information page using
-        headings, paragraphs, and lists.
-      </p>
-      <a href="#projects">View Project ↗</a>
-    </article>
+        <div class="project-card">
+            <div class="project-art green">⚡</div>
+            <div class="project-info">
+                <h3>Project Five</h3>
+                <p>Describe a skill or technique you used in this project.</p>
+                <div class="project-links">
+                    <a href="https://github.com/ben-tech99">View Code ↗</a>
+                </div>
+            </div>
+        </div>
 
-    <article class="project-card">
-      <div class="project-thumb lilac">06</div>
-      <h3>Mobile Layout</h3>
-      <p>
-        A responsive design experiment that
-        changes its layout on smaller screens.
-      </p>
-      <a href="#projects">View Project ↗</a>
-    </article>
+        <div class="project-card">
+            <div class="project-art orange">💡</div>
+            <div class="project-info">
+                <h3>Project Six</h3>
+                <p>Finish with another example of your work.</p>
+                <div class="project-links">
+                    <a href="https://github.com/ben-tech99">View Code ↗</a>
+                </div>
+            </div>
+        </div>
 
-  </div>
-</section>
-
-<section id="javascript">
-  <p class="eyebrow">03 / JAVASCRIPT SHOWCASE</p>
-  <h2>JavaScript<br><span>Lab.</span></h2>
-
-  <div class="demo-grid">
-
-    <div class="demo-card">
-      <h3>Dungeon Inventory</h3>
-      <p>Add items to your inventory using JavaScript arrays.</p>
-
-      <input id="item-input" placeholder="Enter an item">
-
-      <button id="add-item" class="button">
-        Add Item
-      </button>
-
-      <ul id="inventory-list"></ul>
-
-      <p id="inventory-count"></p>
     </div>
+</section>
 
-    <div class="demo-card dark" id="tax-demo">
-      <h3>Tax Calculator</h3>
-      <p>Calculate the total price with tax.</p>
+<section class="javascript" id="javascript">
+    <h2 class="section-title">JavaScript Playground.</h2>
+    <p class="section-subtitle">Try out these interactive projects!</p>
 
-      <label for="price-input">Price ($)</label>
-      <input id="price-input" type="number" value="50">
+    <div class="demo-grid">
 
-      <label for="tax-input">Tax Rate (%)</label>
-      <input id="tax-input" type="number" value="10">
+        <div class="demo-card">
+            <h3>🔢 Click Counter</h3>
+            <p>Every click adds one to the counter.</p>
+            <div class="demo-number" id="count">0</div>
+            <button onclick="addCount()">Add +1</button>
+            <button onclick="resetCount()">Reset</button>
+        </div>
 
-      <button id="calculate-tax" class="button">
-        Calculate
-      </button>
+        <div class="demo-card">
+            <h3>🎨 Color Generator</h3>
+            <p>Click the button to generate a random color.</p>
+            <div class="demo-number" id="colorText">#6545E8</div>
+            <button onclick="newColor()">Generate Color</button>
+        </div>
 
-      <h2 id="tax-result">$55.00</h2>
     </div>
-
-  </div>
 </section>
 
-<section id="contact">
-  <p class="eyebrow">04 / CONTACT</p>
-  <h2>Let's make<br>something <span>good.</span></h2>
+<section class="contact" id="contact">
+    <h2 class="section-title">Let's Connect!</h2>
+    <p>Want to see more of my work? Check out my GitHub or send me an email.</p>
 
-  <p>
-    Thanks for checking out my portfolio!
-    Contact me or check out my GitHub.
-  </p>
-
-  <a class="button"
-     href="mailto:YOUR-SCHOOL-EMAIL@example.com">
-     Email Me ↗
-  </a>
-
-  <a href="https://github.com/YOUR-GITHUB-USERNAME">
-    GitHub Profile ↗
-  </a>
+    <a href="mailto:128bmarquez@gmail.com">
+    ✉ Email Me
+</a>
+    <a href="https://github.com/ben-tech99" target="_blank">
+    💻 My GitHub
+</a>
 </section>
-
-</main>
 
 <footer>
-  <p>BENJAMIN M. / WEB DESIGN</p>
-  <p>© 2026 — BUILT WITH HTML, CSS & JS</p>
-  <a href="#home">BACK TO TOP ↑</a>
+    <p>© 2026 Benjamin's Portfolio | Designed with creativity ✨</p>
 </footer>
+
+<script>
+let count = 0;
+
+function addCount() {
+    count++;
+    document.getElementById("count").textContent = count;
+}
+
+function resetCount() {
+    count = 0;
+    document.getElementById("count").textContent = count;
+}
+
+function newColor() {
+    const letters = "0123456789ABCDEF";
+    let color = "#";
+
+    for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+
+    document.getElementById("colorText").textContent = color;
+    document.querySelector(".demo-card:nth-child(2)").style.borderColor = color;
+}
+</script>
 
 </body>
 </html>
